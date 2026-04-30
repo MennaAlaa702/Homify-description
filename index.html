@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homify - Smart Student Housing Made Simple</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Color Palette & Variables --- */
+        :root {
+            --soft-blue: #6C9BCF;
+            --light-beige: #F7F4ED;
+            --white: #FFFFFF;
+            --dark-gray: #333333;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 24px rgba(108, 155, 207, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Layout & Utility --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .bg-beige {
+            background-color: var(--light-beige);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--soft-blue);
+        }
+
+        /* --- Scroll Animation Classes --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--soft-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- 1. Hero Section --- */
+        .hero {
+            padding-top: 10rem;
+            padding-bottom: 5rem;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-beige) 100%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: var(--soft-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--soft-blue);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            background-color: #5785ba;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-image {
+            position: relative;
+            text-align: right;
+        }
+
+        /* --- Mobile App Mockup --- */
+        .mockup {
+            width: 100%;
+            max-width: 320px;
+            height: 680px;
+            background: var(--white);
+            border-radius: 40px;
+            box-shadow: var(--shadow-md);
+            border: 10px solid var(--dark-gray);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden; /* يحافظ على الصورة داخل الحواف الدائرية */
+        }
+        
+        .mockup img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* يجعل الصورة تملأ الشاشة بالكامل */
+            display: block;
+        }
+
+        /* --- 2. About Section --- */
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* --- 3. Features Section --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--soft-blue);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: var(--light-beige);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+
+/* --- 4. Team Section --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            overflow: hidden; /* عشان الصورة تاخد الدوران بتاع الكارت من فوق */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 320px; /* تقدري تغيري الرقم ده لو عايزة الصورة أطول أو أقصر */
+            background-color: var(--light-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--soft-blue);
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-card h4 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* --- 5. Supervisor Section --- */
+        .supervisor-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .supervisor-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f5fa 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(108, 155, 207, 0.2);
+        }
+
+        .supervisor-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: var(--soft-blue);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--white);
+        }
+
+        .supervisor-card h3 {
+            color: var(--soft-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .supervisor-card p {
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* --- 6. Footer --- */
+        footer {
+            background-color: var(--light-beige);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--soft-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer-text {
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .social-icons a:hover {
+            background: var(--soft-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .features-grid, .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .mockup {
+                max-width: 280px;
+                height: 580px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-house-chimney-window"></i> Homify
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content fade-in">
+            <div class="hero-text">
+                <h1>Homify</h1>
+                <p class="tagline">Smart Student Housing Made Simple</p>
+                <p class="subtitle">A modern Android application that connects students, landlords, and administrators in one housing platform.</p>
+                <a href="#about" class="btn">Explore Project</a>
+            </div>
+            <div class="hero-image">
+                <!-- هنا تم إضافة الصورة داخل الموبايل -->
+                <div class="mockup">
+                    <img src="screen.png" alt="Homify App Interface">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. About Section -->
+    <section id="about" class="section-padding">
+        <div class="container fade-in">
+            <h2 class="section-title">
+                <i class="fa-solid fa-circle-info"></i> About Homify
+            </h2>
+            <div class="about-text">
+                <p>Finding suitable student accommodation is often a difficult and time-consuming process for university students. Many students struggle to locate affordable housing that is close to their university while also communicating efficiently with property owners. At the same time, landlords need a simple platform to advertise available units and manage rental information, while administrators require tools to monitor the system and maintain data integrity.</p>
+                
+                <p>To solve this problem, the Homify application was developed as an Android-based mobile application that provides a complete platform for student housing rental management. The application connects three main types of users: Tenants, Landlords, and Administrators, each with a customized interface and set of features designed to meet their specific needs.</p>
+                
+                <p>The system allows tenants to browse available housing units, view detailed property information, and directly contact landlords. Landlords can add and manage their rental properties by providing complete unit details such as price, location, room type, and images. Administrators can monitor the platform through a dashboard that provides statistics and management tools for both users and rental units.</p>
+                
+                <p>The application aims to provide a secure, user-friendly, and efficient solution that simplifies the process of finding and managing student accommodation. By using a modern mobile interface and role-based access control, Homify improves communication between users and creates a more organized housing rental experience.</p>
+                
+                <p>This project demonstrates the implementation of Android development concepts including user authentication, role-based navigation, data management, and responsive user interface design to create a practical real-world application.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="section-padding bg-beige">
+        <div class="container fade-in">
+            <h2 class="section-title">
+                <i class="fa-solid fa-layer-group"></i> Core Features
+            </h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                    <h3>Student Unit Search</h3>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-building-user"></i></div>
+                    <h3>Landlord Property Management</h3>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Admin Dashboard</h3>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Secure Authentication</h3>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <h3>Role-based Access</h3>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Responsive UI</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 4. Team Section -->
+    <section id="team" class="section-padding">
+        <div class="container fade-in">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-group"></i> Meet Our Team
+            </h2>
+            <div class="team-grid">
+                <!-- العضوة الأولى -->
+                <div class="team-card">
+                    <img src="photo1.jpg" alt="Mennatullah Alaa" class="team-img">
+                    <div class="team-info">
+                        <h4>Mennatullah Alaa Abd Al-Hamid</h4>
+                    </div>
+                </div>
+                <!-- العضوة الثانية -->
+                <div class="team-card">
+                    <img src="photo2.jpg" alt="Noureen Wael" class="team-img">
+                    <div class="team-info">
+                        <h4>Noureen Wael Mamdouh</h4>
+                    </div>
+                </div>
+                <!-- العضوة الثالثة -->
+                <div class="team-card">
+                    <img src="photo3.jpg" alt="Eman Ahmed" class="team-img">
+                    <div class="team-info">
+                        <h4>Eman Ahmed Sayed</h4>
+                    </div>
+                </div>
+                <!-- العضوة الرابعة (بدون صورة) -->
+                <div class="team-card">
+                    <div class="team-img"><i class="fa-regular fa-user"></i></div>
+                    <div class="team-info">
+                        <h4>Youmna Tarek Mohamed</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Supervisor Section -->
+    <section id="supervisor" class="section-padding">
+        <div class="container fade-in">
+            <h2 class="section-title">
+                <i class="fa-solid fa-chalkboard-user"></i> Project Supervisor
+            </h2>
+            <div class="supervisor-wrapper">
+                <div class="supervisor-card">
+                    <div class="supervisor-img"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Dr. Belal A. Hamed</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer>
+        <div class="container fade-in">
+            <div class="footer-logo">
+                <i class="fa-solid fa-house-chimney-window"></i> Homify
+            </div>
+            <p class="footer-text">"Designed for smarter student housing."</p>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                <a href="#"><i class="fa-brands fa-google-play"></i></a>
+            </div>
+
+            <p class="copyright">&copy; 2026 Homify Project Team. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Fade-In Animation on Scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const elementsToAnimate = document.querySelectorAll('.fade-in');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
